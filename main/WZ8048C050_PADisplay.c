@@ -348,7 +348,7 @@ static void build_ui(void)
             lv_obj_set_size(bar, BAR_W, BAR_H);
             lv_obj_set_pos(bar, BAR_X, y);
             lv_bar_set_range(bar, 0, 100);
-            lv_bar_set_value(bar, 0, LV_ANIM_OFF);
+            lv_bar_set_value(bar, r == 0 ? 75 : 5, LV_ANIM_OFF);
             lv_obj_set_style_bg_color(bar, lv_color_hex(0x0d1f3c), LV_PART_MAIN);
             lv_obj_set_style_bg_color(bar, lv_color_hex(rows[r].col), LV_PART_INDICATOR);
             lv_obj_set_style_radius(bar, 4, LV_PART_MAIN);
@@ -359,7 +359,7 @@ static void build_ui(void)
             *rows[r].bar = bar;
 
             lv_obj_t *val = lv_label_create(scr);
-            lv_label_set_text(val, "0");
+            lv_label_set_text(val, r == 0 ? "75" : "5");
             lv_obj_set_style_text_font(val, &lv_font_montserrat_20, LV_PART_MAIN);
             lv_obj_set_style_text_color(val, lv_color_hex(rows[r].col), LV_PART_MAIN);
             lv_obj_set_pos(val, VAL_X, y + (BAR_H - 20) / 2);
