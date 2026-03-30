@@ -1,0 +1,40 @@
+# WZ8048C050 CrowPanel ESP32-S3 5.0" 800x480
+# ESP32-S3-WROOM-1-N4R2 (4MB Flash, 8MB octal PSRAM)
+
+CONFIG_IDF_TARGET="esp32s3"
+
+# ── CPU ──────────────────────────────────────────────────────
+CONFIG_ESP32S3_DEFAULT_CPU_FREQ_240=y
+CONFIG_ESP32S3_DEFAULT_CPU_FREQ_MHZ=240
+
+# ── PSRAM (Octal, 80MHz) ─────────────────────────────────────
+CONFIG_SPIRAM=y
+CONFIG_SPIRAM_MODE_OCT=y
+CONFIG_SPIRAM_SPEED_80M=y
+CONFIG_SPIRAM_BOOT_INIT=y
+CONFIG_SPIRAM_USE_MALLOC=y
+CONFIG_SPIRAM_TYPE_AUTO=y
+
+# ── Flash ─────────────────────────────────────────────────────
+CONFIG_ESPTOOLPY_FLASHSIZE_4MB=y
+CONFIG_ESPTOOLPY_FLASHMODE_DIO=y
+CONFIG_ESPTOOLPY_FLASHFREQ_80M=y
+
+# ── LCD RGB panel ─────────────────────────────────────────────
+CONFIG_LCD_RGB_ISR_HANDLER_DEFAULT_PRIORITY=3
+
+# ── FreeRTOS ──────────────────────────────────────────────────
+CONFIG_FREERTOS_HZ=1000
+
+# ── Logging ───────────────────────────────────────────────────
+CONFIG_LOG_DEFAULT_LEVEL_INFO=y
+
+# ── LVGL fonts (via managed component) ───────────────────────
+CONFIG_LV_COLOR_DEPTH_16=y
+CONFIG_LV_COLOR_16_SWAP=n
+CONFIG_LV_MEM_CUSTOM=y
+CONFIG_LV_FONT_MONTSERRAT_14=y
+CONFIG_LV_FONT_MONTSERRAT_20=y
+CONFIG_LV_FONT_MONTSERRAT_28=y
+CONFIG_LV_USE_LOG=y
+CONFIG_LV_LOG_LEVEL_WARN=y
